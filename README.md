@@ -1,12 +1,10 @@
 # 🎬 CineAgent
 
-**电影推荐与用户行为服务平台 · Python 后端 / 对话式选片**
+**电影推荐平台 · Spring Boot 在线业务 · 对话式选片**
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](REPRODUCE.md)
-[![FastAPI](https://img.shields.io/badge/FastAPI-在线服务-009688?logo=fastapi&logoColor=white)](ARCHITECTURE.md)
-[![Celery](https://img.shields.io/badge/Celery-后台任务-37814A)](BACKEND_RUNBOOK.md)
-[![Backend CI](https://github.com/miaomiao0227/cineagent/actions/workflows/backend.yml/badge.svg)](https://github.com/miaomiao0227/cineagent/actions/workflows/backend.yml)
-[![Tests](https://img.shields.io/badge/本机后端测试-32_passed-brightgreen)](reports/BACKEND_ACCEPTANCE.md)
+[![Java](https://img.shields.io/badge/Java-21-ED8B00)](JAVA_MIGRATION.md)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-在线业务-6DB33F?logo=springboot&logoColor=white)](JAVA_MIGRATION.md)
+[![Java CI](https://github.com/miaomiao0227/cineagent/actions/workflows/java-backend.yml/badge.svg)](https://github.com/miaomiao0227/cineagent/actions/workflows/java-backend.yml)
 [![Vue](https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white)](#页面效果)
 [![License](https://img.shields.io/badge/License-CC_BY--NC--SA_4.0-lightgrey)](LICENSE.md)
 
@@ -21,19 +19,18 @@
 
 > **本项目基于 [Datawhale FunRec](https://github.com/datawhalechina/fun-rec) 增量开发。** 固定上游 commit：`5f7bd84d4403b5f92b6bedbd31e3984ef00a4572`。复用推荐模型构建器、原召回/排序/冷启动及前后端骨架，在此基础上完成运行修复、数据协议、对话 Agent、偏好记忆、可靠性与评测。详见 [个人贡献](CONTRIBUTIONS.md)、[来源说明](UPSTREAM_NOTICE.md) 和 [许可](LICENSE.md)。
 
-## 🛠️ Python 后端业务
+## 🛠️ Java 在线业务
 
-以电影推荐为业务背景，增加在线用户行为、事务并发、版本缓存和异步索引任务；单 Agent 继续作为选片入口，普通首页不依赖 LLM。
+Spring Boot 作为 Vue 的 API 入口，负责登录注册、用户行为写入、推荐版本缓存、索引任务管理和对话编排。Python 保留推荐模型计算、片库证据检查及 DeepSeek 请求和用量账本，复用现有数据和模型。
 
 | 业务能力 | 实现 |
 |---|---|
-| 在线行为 | 收藏、评分、看过、片单分页；独立业务表，保留 MovieLens 训练数据 |
-| 事务与并发 | 用户版本行锁 + PostgreSQL upsert；重复状态不重复增加版本，回滚保持原子性 |
-| 缓存 | 用户/行为/模型/参数隔离；详情版本失效；Redis 回源锁、有限等待与故障回退 |
-| 后台任务 | Celery + PG 待派发记录、唯一请求键、最多3次执行、过期租约恢复及幂等索引 |
-| 工程交付 | Alembic、请求ID、结构化日志、pytest、隔离CI和固定负载/真实中断验收 |
+| 在线行为 | Spring Boot 事务、PostgreSQL 用户行锁和 upsert，处理收藏、评分、看过及片单 |
+| 推荐缓存 | Redis 按用户和行为版本缓存；缓存缺失时调用 Python 推荐计算 |
+| 索引任务 | PostgreSQL 持久化任务、唯一请求键、有限重试与租约回收；支持 Java Worker |
+| 对话选片 | Java 管理会话、偏好和工具循环，最多两轮模型决策和六次工具调用；依赖异常时回退 |
 
-[运行与接口](BACKEND_RUNBOOK.md) · [后端架构](BACKEND_ARCHITECTURE.md) · [验收结果](reports/BACKEND_ACCEPTANCE.md) · [后端评测协议](BACKEND_EVAL_SPEC.md)
+[Java 运行与验收](JAVA_MIGRATION.md) · [历史 Python 后端评测](reports/BACKEND_ACCEPTANCE.md)
 
 <details>
 <summary>📚 我的片单与后台任务（合成账号，真实运行页面）</summary>
@@ -93,6 +90,8 @@
 
 ## 📊 实测结果与口径
 
+下表为迁移前保存的推荐及对话实验。Java 版的功能验收见 [迁移运行手册](JAVA_MIGRATION.md)。
+
 | 项目 | 结果 | 条件 |
 |---|---|---|
 | ItemCF | Recall@20 **0.0942**；NDCG@20 **0.2056** | 990名合格测试用户，全量训练目录减用户训练已评分项；四条已测路线最优 |
@@ -112,20 +111,21 @@
 
 ```mermaid
 flowchart LR
-  U[首页/对话页面] --> A[FastAPI]
-  A --> R[召回/过滤/DeepFM/重排]
-  A --> T[有界工具循环]
-  T --> R
-  T --> M[偏好与会话记忆]
-  T --> L[可选 DeepSeek 官方接口]
-  R --> D[PostgreSQL / Redis / Elasticsearch]
+  U[Vue 页面] --> J[Spring Boot API]
+  J --> D[PostgreSQL 与 Redis]
+  J --> P[Python 推荐计算]
+  J --> T[Java 工具编排]
+  T --> P
+  T --> A[Python 模型适配与用量账本]
+  A --> L[可选 DeepSeek 接口]
+  P --> E[Elasticsearch 与模型产物]
 ```
 
 <a id="运行"></a>
 
 ## 🚀 运行
 
-默认离线规则模式，无须API key。运行入口 `http://127.0.0.1:13000/chat`，普通首页为根路径。代码已包含，数据、模型和本机密码不随仓库发布；首次需按 [REPRODUCE.md](REPRODUCE.md) 下载、校验、预处理并训练。
+Java 版启动和验收见 [迁移运行手册](JAVA_MIGRATION.md)。下面的步骤用于准备共享数据和 Python 推荐依赖。离线规则模式无需 API key。运行入口 `http://127.0.0.1:13000/chat`，普通首页为根路径。代码已包含，数据、模型和本机密码不随仓库发布；首次需按 [REPRODUCE.md](REPRODUCE.md) 下载、校验、预处理并训练。
 
 建议Windows/PowerShell7、Git、Python及Docker Desktop Linux/WSL2；CPU可运行，不要求GPU。容器Python3.11/TensorFlow2.15，基础镜像及依赖已锁定。基础服务空闲总内存曾约1.8GiB，训练容器上限3GiB；数据包约1.93GB，准备足够磁盘空间。
 
@@ -141,9 +141,10 @@ API密钥仅使用本机配置窗口，不写入源码、命令行或仓库。�
 
 ```text
 cineagent/
+├── java-backend/                   # Spring Boot 在线业务、对话与索引 Worker
 ├── upstream/
 │   ├── web_project/
-│   │   ├── backend/                 # FastAPI 推荐与对话服务
+│   │   ├── backend/                 # Python 推荐计算及兼容接口
 │   │   │   ├── app/behavior/      # 在线行为、版本缓存与个性化服务
 │   │   │   ├── app/jobs/          # 后台任务、Worker与待派发处理
 │   │   │   ├── migrations/        # Alembic增量迁移

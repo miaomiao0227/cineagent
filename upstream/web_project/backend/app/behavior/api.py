@@ -43,3 +43,8 @@ def detail(movie_id:int,user=Depends(get_current_active_user),db=Depends(get_db)
 def personal_recommendations(limit:int=Query(6,ge=1,le=20),q:str=Query('',max_length=200),user=Depends(get_current_active_user),db=Depends(get_db)):
     from .recommendations import recommendations
     return recommendations(db,user.user_id,limit,q)
+
+@router.get('/recommendations/compute', include_in_schema=False)
+def compute_recommendations(limit:int=Query(6,ge=1,le=20),q:str=Query('',max_length=200),user=Depends(get_current_active_user),db=Depends(get_db)):
+    from .recommendations import compute
+    return compute(db,user.user_id,limit,q)

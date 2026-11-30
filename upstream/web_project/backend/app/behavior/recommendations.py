@@ -63,3 +63,14 @@ def recommendations(db,uid,limit=6,query='',cache_client=None):
                 client.eval("if redis.call('get',KEYS[1])==ARGV[1] then return redis.call('del',KEYS[1]) else return 0 end",1,lock_key,lock_token)
             except redis.RedisError:
                 logger.warning('recommendation_cache_lock_release_failed')
+
+def compute(db, uid, limit, query):
+    """Authenticated model bridge without the Python result cache."""
+    from app.cineagent.engine import engine
+    version=db.scalar(select(BehaviorVersion.version).where(BehaviorVersion.user_id==uid)) or 0
+    seed=db.scalar(select(Behavior.movie_id).where(Behavior.user_id==uid,
+        Behavior.favorite.is_(True) | (Behavior.rating>=8)).order_by(
+        Behavior.updated_at.desc(),Behavior.movie_id.desc()).limit(1))
+    state={'similar_to':seed} if seed is not None else {}
+    result=engine.recommend(uid,state,query,preferences=current_preferences(db,uid),top_k=limit)
+    return {**result,'behavior_version':version,'model_version':MODEL_VERSION}

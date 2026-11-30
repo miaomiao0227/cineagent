@@ -16,3 +16,4 @@ configs/local-secrets/
 *.log
 *PARTIAL*.json
 reports/BACKEND_IMAGE_ID.txt
+/java-backend/target/

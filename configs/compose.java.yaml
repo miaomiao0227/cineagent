@@ -1,0 +1,33 @@
+services:
+  java-backend:
+    build:
+      context: ${CINEAGENT_JAVA_CONTEXT:-../java-backend}
+      dockerfile: ${CINEAGENT_JAVA_DOCKERFILE:-Dockerfile}
+    environment:
+      JAVA_TOOL_OPTIONS: 
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cineagent_db
+      SPRING_DATASOURCE_USERNAME: cineagent
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      CINEAGENT_JWT_SECRET: ${SECRET_KEY:?required}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_TIMEOUT: 200ms
+      SPRING_DATA_REDIS_CONNECT_TIMEOUT: 200ms
+      CINEAGENT_SEARCH_URL: http://elasticsearch:9200
+      CINEAGENT_PYTHON_URL: http://backend:8000
+    ports: ["127.0.0.1:18080:8080"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      backend: {condition: service_started}
+    mem_limit: 512m
+
+
+
+  frontend:
+    volumes:
+      - ${CINEAGENT_JAVA_NGINX:-./nginx.java.conf}:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      java-backend:
+        condition: service_started
+
+
+

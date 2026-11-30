@@ -1,0 +1,7 @@
+*
+!pom.xml
+!src/
+!src/**
+!target/
+target/*
+!target/cineagent-java-0.1.0.jar

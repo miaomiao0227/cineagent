@@ -315,3 +315,69 @@ def delete_conversation(cid:uuid.UUID,identity=Depends(owner)):
 
 
 
+
+from fastapi import Header
+from hmac import compare_digest
+from app.config import settings
+
+def bridge_authorized(x_cineagent_bridge: str = Header(default='')):
+    if not compare_digest(x_cineagent_bridge.encode(),settings.secret_key.encode()):
+        raise HTTPException(403,'内部计算接口')
+
+@router.post('/compute-identity', include_in_schema=False, dependencies=[Depends(bridge_authorized)])
+def compute_identity(identity=Depends(owner)):
+    return {'owner':identity[0],'user_id':identity[1]}
+
+class JavaComputeInput(BaseModel):
+    query:str=Field(max_length=4000)
+    state:dict
+    preferences:list=Field(default_factory=list,max_length=100)
+
+@router.post('/compute', include_in_schema=False, dependencies=[Depends(bridge_authorized)])
+def java_compute(body:JavaComputeInput,identity=Depends(owner)):
+    uid=identity[1]
+    state=body.state
+    candidate=engine.recommend(uid,state,body.query,body.preferences,top_k=6)
+    evidence=verify_results(engine,uid,state,candidate['items'])
+    rejected={c['movie_id'] for c in evidence if not c['passed']}
+    candidate['items']=[m for m in candidate['items'] if m['movie_id'] not in rejected]
+    candidate['evidence_checks']=evidence
+    candidate['relaxation_suggestions']=negotiate(engine,uid,state) if not candidate['items'] else []
+    return candidate
+
+
+class ProviderStepInput(BaseModel):
+    request_id:uuid.UUID
+    messages:list=Field(min_length=2,max_length=10)
+    state:dict
+
+@router.post('/provider-step', include_in_schema=False, dependencies=[Depends(bridge_authorized)])
+def provider_step(body:ProviderStepInput,identity=Depends(owner)):
+    if len(json.dumps(body.messages,ensure_ascii=False))>150000:raise HTTPException(422,'模型上下文过长')
+    if getattr(identity,'evaluation',False):
+        client=DeepSeekTrial('/run/cineagent-secrets/deepseek.json','/trial-ledger/DEEPSEEK_NATURAL_V2_LEDGER.json',
+          approved_campaign=True,budget_window=evaluation_config(),parent_request_id=str(body.request_id))
+    else:
+        client=DeepSeekTrial('/run/cineagent-secrets/deepseek.json','/trial-ledger/DEEPSEEK_DAILY_LEDGER.json')
+    try:
+        response,rid=engine.resilience.call('llm',lambda: client.chat(body.messages,scoped_tools(body.state),
+          max_tokens=512,trial_authorized=True),timeout=10,attempts=1,trace=[])
+    except Exception:
+        raise HTTPException(503,'模型服务暂不可用')
+    return {'response':response,'request_id':rid}
+
+@router.post('/tool-constraints', include_in_schema=False, dependencies=[Depends(bridge_authorized)])
+def java_tool_constraints(body:dict,identity=Depends(owner)):
+    try:
+        args,repairs=project_tool_constraints(body['arguments'],body['authoritative'])
+        return {'state':validated_constraints(args,body['current']),'repairs':repairs}
+    except (ValueError,TypeError,KeyError):
+        raise HTTPException(422,'工具参数无效')
+
+@router.post('/tool-details', include_in_schema=False, dependencies=[Depends(bridge_authorized)])
+def java_tool_details(body:dict,identity=Depends(owner)):
+    args=body.get('arguments')
+    ids=args.get('movie_ids') if isinstance(args,dict) and set(args)=={'movie_ids'} else None
+    if not isinstance(ids,list) or len(ids)>5 or any(type(i) is not int or i not in engine.movies for i in ids):
+        raise HTTPException(422,'电影 ID 无效')
+    return {'items':engine.details(ids)}

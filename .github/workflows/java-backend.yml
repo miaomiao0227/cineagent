@@ -1,0 +1,25 @@
+name: Java migration build
+on:
+  push:
+    paths: ['java-backend/**', '.github/workflows/java-backend.yml']
+  pull_request:
+    paths: ['java-backend/**', '.github/workflows/java-backend.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: java-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: java-backend/pom.xml
+      - run: mvn --batch-mode verify

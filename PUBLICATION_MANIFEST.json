@@ -1,6 +1,6 @@
 {
   "upstream_commit": "5f7bd84d4403b5f92b6bedbd31e3984ef00a4572",
-  "release": "backend-v1",
+  "release": "java-led-v1",
   "files": [
     {
       "path": ".cineagent-publication",
@@ -23,9 +23,14 @@
       "sha256": "958adb819f8102dce2b53a366512f77a7ae3a295b7c5220fbff0ecd40e03a763"
     },
     {
+      "path": ".github/workflows/java-backend.yml",
+      "bytes": 646,
+      "sha256": "231c28a8548e08e5e236b9a05b444ceedf0526e3e93bc7c3b57e7f6985b38be1"
+    },
+    {
       "path": ".gitignore",
-      "bytes": 279,
-      "sha256": "7549227058615a582f384b9e48f6b9ec87f229d2fa55136830dbad575e6567bf"
+      "bytes": 302,
+      "sha256": "de835d69f6bf219d749ff64a31dcd511b7f2f36a96c55399a526db3f3ab22d04"
     },
     {
       "path": "ARCHITECTURE.md",
@@ -46,6 +51,56 @@
       "path": "BACKEND_RUNBOOK.md",
       "bytes": 5056,
       "sha256": "ba65785c9114168a3591360e65167b90bc42131eb58ddfa127a797e5f79c9e07"
+    },
+    {
+      "path": "CONTRIBUTIONS.md",
+      "bytes": 3732,
+      "sha256": "387e334b52ad6921c39b214acb7adcf1748bf32e9c3c8200aef32ab3cf64faa8"
+    },
+    {
+      "path": "DEMO.md",
+      "bytes": 1936,
+      "sha256": "0b15b77582a3caea649677c8e5f80cf515d486c75d49f794e5f34cec16d47e38"
+    },
+    {
+      "path": "EVAL_SPEC.md",
+      "bytes": 11690,
+      "sha256": "104368bb4aa2de133cf2aac1edd8d26189c91f7af248dd56a832cbee0df0d501"
+    },
+    {
+      "path": "JAVA_MIGRATION.md",
+      "bytes": 2242,
+      "sha256": "7d5cb56febc82358f478668985dcb512ba6523023f0013567082fb63ca2b2a22"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 1171,
+      "sha256": "b55a5eba99ee2aec89a65a69f42c4077f2f793ba2887b3b790f3bf43ca721386"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11180,
+      "sha256": "1e6f881500e897daba359febf2a2ab4ed62537bff9268c3edb26ea30dd5167d8"
+    },
+    {
+      "path": "REPRODUCE.md",
+      "bytes": 8894,
+      "sha256": "d994473cfe9657b3b879fcb6b93cdc597da80abb8c0bcc0918622a07e446f8f8"
+    },
+    {
+      "path": "UPSTREAM.json",
+      "bytes": 403,
+      "sha256": "f1bce776290c0c313d80158724032e0027e138cca36ae101b10770e049a93cf1"
+    },
+    {
+      "path": "UPSTREAM_NOTICE.md",
+      "bytes": 659,
+      "sha256": "5b7053d1f80f54684bc69f7ceaade4fd86a91468f5f1ac0d05cc90893dc60ffe"
+    },
+    {
+      "path": "UPSTREAM_README.md",
+      "bytes": 6794,
+      "sha256": "7b1efb2b33a3de7acd3c502588fa65af748283c5a00533aa34f046d5724c7b6f"
     },
     {
       "path": "configs/backend-ci.lock.txt",
@@ -73,6 +128,11 @@
       "sha256": "413f1600bd55861be0a9b29a2e2fca0474e2e410d88141219e02dd34fdae79b4"
     },
     {
+      "path": "configs/compose.java.yaml",
+      "bytes": 1012,
+      "sha256": "172f0a035135d249b6827ada4d349d68fa256c58e7991f9c5dde8b9dafcce583"
+    },
+    {
       "path": "configs/compose.yaml",
       "bytes": 4689,
       "sha256": "2f3a04d827050ffeb3baf965ea60dcddd521b76832274112d14dd26f18547d43"
@@ -88,6 +148,11 @@
       "sha256": "b6be9b96a06c922f8a5fde031f8bc3bb0ae02e4d468157a6a30cef36d4a40f22"
     },
     {
+      "path": "configs/nginx.java.conf",
+      "bytes": 1336,
+      "sha256": "9017fbcfb500fd9a02996e456a431053ea3cf4f425c8d24619ddd848d21daac4"
+    },
+    {
       "path": "configs/requirements.in",
       "bytes": 540,
       "sha256": "c8d36a7881eea4488ee81e292234119658edec391e7cb5abe4ab1e76930a414f"
@@ -96,16 +161,6 @@
       "path": "configs/requirements.lock.txt",
       "bytes": 1595,
       "sha256": "1b24b200e8511f347612379439947a4c829a7debef727653e427c1ec9b1c78d6"
-    },
-    {
-      "path": "CONTRIBUTIONS.md",
-      "bytes": 3732,
-      "sha256": "387e334b52ad6921c39b214acb7adcf1748bf32e9c3c8200aef32ab3cf64faa8"
-    },
-    {
-      "path": "DEMO.md",
-      "bytes": 1936,
-      "sha256": "0b15b77582a3caea649677c8e5f80cf515d486c75d49f794e5f34cec16d47e38"
     },
     {
       "path": "docs/screenshots/01-home.jpg",
@@ -136,6 +191,36 @@
       "path": "docs/screenshots/backend-library.jpg",
       "bytes": 22124,
       "sha256": "be83cc776dd18dafe43eae6dfe02cc4d0a3cba868f0c3277ff08a3c20d922d42"
+    },
+    {
+      "path": "eval/BROWSER_V4_REPLAY.md",
+      "bytes": 1694,
+      "sha256": "30a4b00ede37d2cd66d3fe120a63b008ebf3ca1c317d0386464c1135c18f996e"
+    },
+    {
+      "path": "eval/COMPLETE_V4_SPEC.json",
+      "bytes": 822,
+      "sha256": "7d86e190eb780867e2a8f8451c53a94b59263e054c184a392f864e72c1c2062c"
+    },
+    {
+      "path": "eval/DIAGNOSTICS_SPEC.md",
+      "bytes": 2012,
+      "sha256": "1a40d598891d9431c167b924b551604362e5de4863268a61dbe81e41a0e6e505"
+    },
+    {
+      "path": "eval/HTTP_V2_ORACLE_CHANGE.md",
+      "bytes": 387,
+      "sha256": "a5d79c8823a1f623dd233bebd2b1763a37d412165e9c7452885d166789df2f88"
+    },
+    {
+      "path": "eval/HUMAN_REVIEW.md",
+      "bytes": 1310,
+      "sha256": "2b6e3e4dfcff3b3efcbd4b3b802df6afa85c16b91c8d9b1c43093cd5475a65c3"
+    },
+    {
+      "path": "eval/HUMAN_REVIEW_V4.md",
+      "bytes": 51382,
+      "sha256": "a4eb5cb6b669d8da83dc744c68cb7c540683525cadec70fae7f7edbe0d4f05f2"
     },
     {
       "path": "eval/agent_exclusion_v3.json",
@@ -183,11 +268,6 @@
       "sha256": "86928534d0944d0556aedc9653232dba009b2f2e1b7ae9259c3602024791f0ac"
     },
     {
-      "path": "eval/BROWSER_V4_REPLAY.md",
-      "bytes": 1694,
-      "sha256": "30a4b00ede37d2cd66d3fe120a63b008ebf3ca1c317d0386464c1135c18f996e"
-    },
-    {
       "path": "eval/complete_v4.json",
       "bytes": 13755,
       "sha256": "845fb9e6a7b40d444098f604744f2d6098fa374d373e0700a2d552a6fd8f424b"
@@ -198,44 +278,14 @@
       "sha256": "d5e1a35b1421ea7c48ab80660c2d877ac3679c27034c23519364d2b08f318d5b"
     },
     {
-      "path": "eval/COMPLETE_V4_SPEC.json",
-      "bytes": 822,
-      "sha256": "7d86e190eb780867e2a8f8451c53a94b59263e054c184a392f864e72c1c2062c"
-    },
-    {
       "path": "eval/compression_live_task.json",
       "bytes": 2141,
       "sha256": "8267b484553305bb3bcdf78e332bf9c568d4b07341ea8fd9c81d47d005cafe8c"
     },
     {
-      "path": "eval/DIAGNOSTICS_SPEC.md",
-      "bytes": 2012,
-      "sha256": "1a40d598891d9431c167b924b551604362e5de4863268a61dbe81e41a0e6e505"
-    },
-    {
-      "path": "eval/HTTP_V2_ORACLE_CHANGE.md",
-      "bytes": 387,
-      "sha256": "a5d79c8823a1f623dd233bebd2b1763a37d412165e9c7452885d166789df2f88"
-    },
-    {
-      "path": "eval/HUMAN_REVIEW.md",
-      "bytes": 1310,
-      "sha256": "2b6e3e4dfcff3b3efcbd4b3b802df6afa85c16b91c8d9b1c43093cd5475a65c3"
-    },
-    {
-      "path": "eval/HUMAN_REVIEW_V4.md",
-      "bytes": 51382,
-      "sha256": "a4eb5cb6b669d8da83dc744c68cb7c540683525cadec70fae7f7edbe0d4f05f2"
-    },
-    {
       "path": "eval/memory_tasks.json",
       "bytes": 6807,
       "sha256": "a48488b11586b1065718da67af2134c349d63fbd1802478831ed1cc51f1a7465"
-    },
-    {
-      "path": "EVAL_SPEC.md",
-      "bytes": 11690,
-      "sha256": "104368bb4aa2de133cf2aac1edd8d26189c91f7af248dd56a832cbee0df0d501"
     },
     {
       "path": "evidence/author_ledgers/DEEPSEEK_NATURAL_V2_LEDGER.json",
@@ -251,6 +301,11 @@
       "path": "evidence/author_ledgers/README.md",
       "bytes": 313,
       "sha256": "20faf3c7fc39b12574192553e4cc75d76e66fa51a3c30aa9a7b9a805e484386b"
+    },
+    {
+      "path": "evidence/runtime_v2/MANIFEST.json",
+      "bytes": 683,
+      "sha256": "0e4f31fa4ad48e4bc4b9745bf234effce1e1088938fa04fbb32c0af557647c0a"
     },
     {
       "path": "evidence/runtime_v2/__init__.py",
@@ -271,11 +326,6 @@
       "path": "evidence/runtime_v2/evidence.py",
       "bytes": 2226,
       "sha256": "e78816e918766a929f9f9fcc0780b9f7be29ec77b5d964d5463da0622a5bfe51"
-    },
-    {
-      "path": "evidence/runtime_v2/MANIFEST.json",
-      "bytes": 683,
-      "sha256": "0e4f31fa4ad48e4bc4b9745bf234effce1e1088938fa04fbb32c0af557647c0a"
     },
     {
       "path": "evidence/runtime_v2/models.py",
@@ -338,14 +388,94 @@
       "sha256": "c733123eaf035c7768324995945334ccb890006bd6ec5028e7066fdf195ba447"
     },
     {
-      "path": "LICENSE.md",
-      "bytes": 1171,
-      "sha256": "b55a5eba99ee2aec89a65a69f42c4077f2f793ba2887b3b790f3bf43ca721386"
+      "path": "java-backend/.dockerignore",
+      "bytes": 77,
+      "sha256": "d246fd3e7675ac63ac46fc86ea3d6d53a7bc3dfd1edaa4f79e547607fed93189"
     },
     {
-      "path": "README.md",
-      "bytes": 11131,
-      "sha256": "65806f5e1ac9634449d545b92f56b62ae8f5a37acce454160fea5d4ffd1f433b"
+      "path": "java-backend/Dockerfile",
+      "bytes": 260,
+      "sha256": "ea506a7dcc0842ed2f984a0fce832e67f81fc020fbca5df829bd3219cd8201b0"
+    },
+    {
+      "path": "java-backend/Dockerfile.jar",
+      "bytes": 165,
+      "sha256": "c87326d7708497b303e2502a809bb3bfaf2bd68e164e8e3ca03285d0f2453b5c"
+    },
+    {
+      "path": "java-backend/pom.xml",
+      "bytes": 1199,
+      "sha256": "d5c63d5b24761636267cf49d8d83f564a5e7bd80a18a927c7048ab4d45866f5f"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/Application.java",
+      "bytes": 301,
+      "sha256": "0b12895625a13eaf601b1b3a921736ede4dfd42d2fff2db5e9381ade90506e53"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/AuthController.java",
+      "bytes": 4746,
+      "sha256": "d0819f2391c4cc069e6a7bee64f8c56de316451d897d6829316171316509b191"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/BehaviorController.java",
+      "bytes": 6195,
+      "sha256": "d96766565e2ec55cef5bd86ad9ef4c87fa1b7653792f97fefe16c574cd278175"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/BehaviorService.java",
+      "bytes": 4184,
+      "sha256": "8227d07948c7cc27bc5a8822e33cd12109474072d96a578230aab9deee289d19"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/ChatConstraints.java",
+      "bytes": 7331,
+      "sha256": "bbd4a2713a56354d190dbc447bbaf242b0b19c6e2146061d3aeedf7f0243d38d"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/ChatController.java",
+      "bytes": 16699,
+      "sha256": "e3dc7ce852593105215b9391d9bc483991cf6b389784ec9a8a3b9a31c8d4875a"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/ChatTools.java",
+      "bytes": 5370,
+      "sha256": "e3911cd1cba46854edaa91b5f7d215b548128603a02bb582f1bc0a6dd6a95704"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/Identity.java",
+      "bytes": 3683,
+      "sha256": "d76707985dbaf124b77ade05f243499ebd65405e698e69c72533e3d6cabf191c"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/IndexWorker.java",
+      "bytes": 4239,
+      "sha256": "7dd4d7fa5d40ca2d215d8f69fe19133e7224b79fa4a9c53889c656b8d925d3a0"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/JobController.java",
+      "bytes": 4808,
+      "sha256": "cf5858ac3589c522515159db6185c421ae69c558a97b297e9b7c7af9754bc969"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/LegacyGateway.java",
+      "bytes": 3712,
+      "sha256": "3905fbb385d22fcba66d55d29185a26af7c5ba5f5ad31d04ffc3bd5e2fdfb7b5"
+    },
+    {
+      "path": "java-backend/src/main/java/cineagent/RecommendationCache.java",
+      "bytes": 3514,
+      "sha256": "3c723b0452456f714fa962c52b70382a2120a91f1b785d328702947ce1e00b76"
+    },
+    {
+      "path": "java-backend/src/test/java/cineagent/ChatConstraintsSmoke.java",
+      "bytes": 1568,
+      "sha256": "1af7ceee8e49b60f4761857e4dbf2d8319af9cdac510c710224cf5ad76a56cdd"
+    },
+    {
+      "path": "java-backend/src/test/java/cineagent/ChatToolsSmoke.java",
+      "bytes": 2321,
+      "sha256": "2f179b1af56a3daa164cde197deb07afe610287b91cb6a619f3bcdbfe5c84a95"
     },
     {
       "path": "reports/AGENT_CONTROLLED_EVAL.json",
@@ -416,46 +546,6 @@
       "path": "reports/API_CAMPAIGN_V2_APPROVAL.json",
       "bytes": 437,
       "sha256": "7f0d275af24b8b7851da6decdf9e05cde65d7dc30a45910a4a65528d2de1f02b"
-    },
-    {
-      "path": "reports/archive_v1/AGENT_CONTROLLED_EVAL.json",
-      "bytes": 48408,
-      "sha256": "9d71856b4e714fde94898a927af463e1f590c89ad95b3eaffde7a5b8ff539569"
-    },
-    {
-      "path": "reports/archive_v1/AGENT_HTTP_EVAL.json",
-      "bytes": 727354,
-      "sha256": "4703d1a24b6d2e22b6cbe0180300b6f3662aa0b8293832ed7039d61b24aa88f0"
-    },
-    {
-      "path": "reports/archive_v1/MEMORY_LIFECYCLE.json",
-      "bytes": 736,
-      "sha256": "fbbfdbb1bb6e3f14f15192fba4b38602190d32973fdbadced7c0b6646b753e31"
-    },
-    {
-      "path": "reports/archive_v1/SERVICE_LOAD.json",
-      "bytes": 313719,
-      "sha256": "4c45fc95f528fe8ee94a761acb426e8e1e205663dd2a33ea73e7c98922c47681"
-    },
-    {
-      "path": "reports/archive_v2/AGENT_HTTP_V2_EVAL.json",
-      "bytes": 923008,
-      "sha256": "dfaf542966373ef7359aa80953c2856280d903567e31611e8a06ee49d33a5bda"
-    },
-    {
-      "path": "reports/archive_v2/FINAL_ACCEPTANCE.json",
-      "bytes": 1564,
-      "sha256": "1525f9e77688670b4e254186bf13c47fc255ddf12886cc922d27016c469e08a1"
-    },
-    {
-      "path": "reports/archive_v2/FINAL_MANIFEST.json",
-      "bytes": 4487,
-      "sha256": "d28ae942c2d9caf704eeca32de85c3f1b0aadfdfff6754550e42c24b41d2f6cc"
-    },
-    {
-      "path": "reports/archive_v2/SERVICE_LOAD.json",
-      "bytes": 314006,
-      "sha256": "a61e0dfb77c5627309cc84197fe1a1d8de157983e1a5dd2a3fd659c00401a0f5"
     },
     {
       "path": "reports/BACKEND_ACCEPTANCE.md",
@@ -733,9 +823,44 @@
       "sha256": "91e945b4759fa82b1f7e4a6221cf41515500ae84019692b3a4e61384a37de96a"
     },
     {
-      "path": "REPRODUCE.md",
-      "bytes": 8894,
-      "sha256": "d994473cfe9657b3b879fcb6b93cdc597da80abb8c0bcc0918622a07e446f8f8"
+      "path": "reports/archive_v1/AGENT_CONTROLLED_EVAL.json",
+      "bytes": 48408,
+      "sha256": "9d71856b4e714fde94898a927af463e1f590c89ad95b3eaffde7a5b8ff539569"
+    },
+    {
+      "path": "reports/archive_v1/AGENT_HTTP_EVAL.json",
+      "bytes": 727354,
+      "sha256": "4703d1a24b6d2e22b6cbe0180300b6f3662aa0b8293832ed7039d61b24aa88f0"
+    },
+    {
+      "path": "reports/archive_v1/MEMORY_LIFECYCLE.json",
+      "bytes": 736,
+      "sha256": "fbbfdbb1bb6e3f14f15192fba4b38602190d32973fdbadced7c0b6646b753e31"
+    },
+    {
+      "path": "reports/archive_v1/SERVICE_LOAD.json",
+      "bytes": 313719,
+      "sha256": "4c45fc95f528fe8ee94a761acb426e8e1e205663dd2a33ea73e7c98922c47681"
+    },
+    {
+      "path": "reports/archive_v2/AGENT_HTTP_V2_EVAL.json",
+      "bytes": 923008,
+      "sha256": "dfaf542966373ef7359aa80953c2856280d903567e31611e8a06ee49d33a5bda"
+    },
+    {
+      "path": "reports/archive_v2/FINAL_ACCEPTANCE.json",
+      "bytes": 1564,
+      "sha256": "1525f9e77688670b4e254186bf13c47fc255ddf12886cc922d27016c469e08a1"
+    },
+    {
+      "path": "reports/archive_v2/FINAL_MANIFEST.json",
+      "bytes": 4487,
+      "sha256": "d28ae942c2d9caf704eeca32de85c3f1b0aadfdfff6754550e42c24b41d2f6cc"
+    },
+    {
+      "path": "reports/archive_v2/SERVICE_LOAD.json",
+      "bytes": 314006,
+      "sha256": "a61e0dfb77c5627309cc84197fe1a1d8de157983e1a5dd2a3fd659c00401a0f5"
     },
     {
       "path": "results/ablation_v2/PROTOCOL.json",
@@ -813,6 +938,11 @@
       "sha256": "91b0c9f0adeb486d22d599d3bc5a9f33f934ee501e63baf3a980339867294dae"
     },
     {
+      "path": "results/rec_v1/TRAINING.json",
+      "bytes": 1963,
+      "sha256": "82ade3b046ad78933a06c54fa930bdf0df8aec346b8a10e2e0129b16046d1e5f"
+    },
+    {
       "path": "results/rec_v1/test_Popular_ItemCF_YouTubeDNN_YT100_DeepFM_excluded.json",
       "bytes": 33037,
       "sha256": "bba06e9e83f679e0387403f2bf20f3fe6e08ff4a09cbca84def4711aa9341862"
@@ -826,11 +956,6 @@
       "path": "results/rec_v1/test_Popular_ItemCF_YouTubeDNN_YT100_DeepFM_summary.json",
       "bytes": 6831,
       "sha256": "c98a8b8325f82a345293417d55aeb4ca017dba55322fab43b0b6799c5e3e443a"
-    },
-    {
-      "path": "results/rec_v1/TRAINING.json",
-      "bytes": 1963,
-      "sha256": "82ade3b046ad78933a06c54fa930bdf0df8aec346b8a10e2e0129b16046d1e5f"
     },
     {
       "path": "scripts/app.ps1",
@@ -901,6 +1026,21 @@
       "path": "scripts/check_exclusion_guard.py",
       "bytes": 3617,
       "sha256": "f721eece319b422ed27d2532b07b466a660f609c06c73477405333456b16c7e9"
+    },
+    {
+      "path": "scripts/check_java_chat.py",
+      "bytes": 5387,
+      "sha256": "2717d65c9d7cac98f0c8fa2562d774ff258dc8c67ffbb1183a06a15973c6a658"
+    },
+    {
+      "path": "scripts/check_java_gateway.py",
+      "bytes": 968,
+      "sha256": "233d05db038e4c08f94cbea5befcf530cd76289f599d9df7ca3f063722591e0d"
+    },
+    {
+      "path": "scripts/check_java_migration.py",
+      "bytes": 6139,
+      "sha256": "5179afcab58bcb0fa3bea1107d334ef54e6fd0a993ddfc6c77da95809af030e3"
     },
     {
       "path": "scripts/check_memory_expiry.py",
@@ -1141,6 +1281,16 @@
       "path": "scripts/service_load.py",
       "bytes": 2886,
       "sha256": "c2382fb9d2f1026f41b8552c11bd0036f9f0e47e4b32129963370e102180a05f"
+    },
+    {
+      "path": "scripts/start_java_local.ps1",
+      "bytes": 1196,
+      "sha256": "73841658e891ecb7aeb4cf786cfc0b0344f0029ff5e42f5cf2da9768be9350d6"
+    },
+    {
+      "path": "scripts/start_java_migration.ps1",
+      "bytes": 1420,
+      "sha256": "7cfc0beabbc2f281c352833561250c7662ae3a4817fd5ee89165c38bb36859f9"
     },
     {
       "path": "scripts/summarize_diagnostics.py",
@@ -1678,6 +1828,11 @@
       "sha256": "879858509d5e9d03ed3616afac5d92bc461d1451fcedd56d9fa3cf1e9494bc1d"
     },
     {
+      "path": "upstream/web_project/backend/Makefile",
+      "bytes": 873,
+      "sha256": "492fac864a7ae53a9156dcbed2655bda94e323d1b26537d86c845a41f5484e6b"
+    },
+    {
       "path": "upstream/web_project/backend/alembic.ini",
       "bytes": 72,
       "sha256": "68a6bd97fcc039612cba8b0b73743a6540295e403a654738b2f64ec511cd0fe7"
@@ -1769,8 +1924,8 @@
     },
     {
       "path": "upstream/web_project/backend/app/behavior/api.py",
-      "bytes": 2661,
-      "sha256": "6812d41023cdd2c4844f6f25c9e17b552115eeaf49b4ccd59c9ce845b12884ea"
+      "bytes": 2961,
+      "sha256": "f225cf253ecc80826f1b94e85c2338a79e0d31a1ef3a49fabc3217492f415c88"
     },
     {
       "path": "upstream/web_project/backend/app/behavior/catalogue.py",
@@ -1784,8 +1939,8 @@
     },
     {
       "path": "upstream/web_project/backend/app/behavior/recommendations.py",
-      "bytes": 3759,
-      "sha256": "fedfa28016f6ef6357d48b654f9ac499f61ea7ec5894714b9d20993d66b7fffb"
+      "bytes": 4456,
+      "sha256": "6475ee813c5d63a9cd50651893a5d32e2a3da604bf31e2258fa9f1bc00c00253"
     },
     {
       "path": "upstream/web_project/backend/app/behavior/service.py",
@@ -1804,8 +1959,8 @@
     },
     {
       "path": "upstream/web_project/backend/app/cineagent/api.py",
-      "bytes": 24033,
-      "sha256": "e985e3164411287545e45ae2cb86ab3451a8a1fb970ff5a7994e1a288b80e44b"
+      "bytes": 27422,
+      "sha256": "593debde8ed1fb36668e8addb2e4590e38d00ffdb21f92a897cb0e5187a512a4"
     },
     {
       "path": "upstream/web_project/backend/app/cineagent/engine.py",
@@ -1921,11 +2076,6 @@
       "path": "upstream/web_project/backend/dockerfile",
       "bytes": 501,
       "sha256": "a80c5339d985046b75cb092c6325db9ac27302dbe6d56ff01d558a7930fb7679"
-    },
-    {
-      "path": "upstream/web_project/backend/Makefile",
-      "bytes": 873,
-      "sha256": "492fac864a7ae53a9156dcbed2655bda94e323d1b26537d86c845a41f5484e6b"
     },
     {
       "path": "upstream/web_project/backend/migrations/env.py",
@@ -2291,21 +2441,6 @@
       "path": "upstream/web_project/frontend/vite.config.js",
       "bytes": 404,
       "sha256": "9ddf216a0cdace0b725649067479bffd746b66eb8ec986c8c3e1ed3790f497d1"
-    },
-    {
-      "path": "UPSTREAM.json",
-      "bytes": 403,
-      "sha256": "f1bce776290c0c313d80158724032e0027e138cca36ae101b10770e049a93cf1"
-    },
-    {
-      "path": "UPSTREAM_NOTICE.md",
-      "bytes": 659,
-      "sha256": "5b7053d1f80f54684bc69f7ceaade4fd86a91468f5f1ac0d05cc90893dc60ffe"
-    },
-    {
-      "path": "UPSTREAM_README.md",
-      "bytes": 6794,
-      "sha256": "7b1efb2b33a3de7acd3c502588fa65af748283c5a00533aa34f046d5724c7b6f"
     },
     {
       "path": "配置DeepSeek密钥.cmd",
